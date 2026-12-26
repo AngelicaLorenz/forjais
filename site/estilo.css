@@ -1,3 +1,33 @@
+/* ── Fontes oficiais da identidade visual Forjais ──────────────────────── */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/Barlow-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ── Tokens Forjais: preto grafite, off-white quente de madeira, verde folha ── */
 :root {
   --fundo: #111211;
@@ -25,9 +55,9 @@
 
   --mascara: #000;
 
-  /* Tipografia: Castoro (calor da madeira) + Hanken Grotesk (linhas do aço) */
-  --fonte-titulo: "Castoro", "Iowan Old Style", "Palatino Linotype", serif;
-  --fonte-texto: "Hanken Grotesk", "Segoe UI", sans-serif;
+  /* Tipografia oficial: Barlow Condensed (títulos) + Barlow (textos, botões e interface) */
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fonte-texto: "Barlow", "Segoe UI", sans-serif;
 
   /* Escala de 4px */
   --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px;
@@ -57,12 +87,13 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 {
-  font-family: var(--fonte-titulo); font-weight: 400; line-height: 1.08; margin: 0 0 var(--e5);
+  font-family: var(--fonte-titulo); font-weight: 700; line-height: 1.02; margin: 0 0 var(--e5);
+  text-transform: uppercase; letter-spacing: 0.02em;
   text-wrap: balance; overflow-wrap: break-word; min-width: 0;
 }
-h1 { font-size: clamp(40px, 6vw, 88px); letter-spacing: -0.015em; }
-h2 { font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.01em; }
-h3 { font-size: clamp(20px, 1.55vw, 24px); line-height: 1.25; margin-bottom: var(--e2); }
+h1 { font-size: clamp(44px, 6.4vw, 92px); }
+h2 { font-size: clamp(34px, 4.2vw, 58px); }
+h3 { font-weight: 600; font-size: clamp(22px, 1.7vw, 26px); line-height: 1.15; margin-bottom: var(--e2); }
 p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; transition: none; }
 
@@ -72,7 +103,7 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
   min-height: 48px; padding: var(--e3) var(--e5);
-  font: 500 16px/1.2 var(--fonte-texto); text-decoration: none; cursor: pointer;
+  font: 600 16px/1.2 var(--fonte-texto); text-decoration: none; cursor: pointer;
   color: var(--botao-texto); background: var(--botao-fundo);
   border: 1px solid transparent; border-radius: var(--raio);
   transition: background-color var(--rapido) var(--ease), transform var(--rapido) var(--ease), border-color var(--rapido) var(--ease);
@@ -100,15 +131,14 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
   transition: background-color var(--medio) var(--ease), border-color var(--medio) var(--ease);
 }
 .topo.rolou { background: var(--fundo); border-color: var(--linha); }
-.marca { text-decoration: none; display: flex; align-items: baseline; gap: var(--e3); margin-right: auto; }
-.marca-texto { font-family: var(--fonte-titulo); font-size: 25px; line-height: 1; color: var(--texto); }
-.marca-local { font-size: 13px; color: var(--texto-2); border-left: 1px solid var(--linha-forte); padding-left: var(--e3); }
+.marca { text-decoration: none; display: inline-flex; align-items: center; margin-right: auto; flex: none; }
+.marca-logo { height: 26px; width: auto; min-width: 120px; }
 .menu { display: flex; gap: var(--e6); align-items: center; font-size: 15px; }
 .menu a { text-decoration: none; color: var(--texto-2); transition: color var(--rapido) var(--ease); }
 .menu a:hover { color: var(--texto); }
 .botao--topo { min-height: 40px; padding: var(--e2) var(--e4); font-size: 15px; }
 .menu-botao {
-  display: none; font: 500 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer;
+  display: none; font: 600 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer;
   background: transparent; border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: var(--e3) var(--e4);
 }
 .menu-botao:active { transform: scale(0.98); }
@@ -133,7 +163,8 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 .momento--direita { left: auto; right: var(--gutter); }
 .momento .apoio { font-size: clamp(17px, 1.3vw, 20px); color: var(--texto); max-width: 38ch; margin-bottom: var(--e6); }
 .momento .destaque {
-  font-family: var(--fonte-titulo); font-size: clamp(28px, 3vw, 46px); line-height: 1.15;
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(32px, 3.4vw, 52px); line-height: 1.05;
+  text-transform: uppercase; letter-spacing: 0.02em;
   color: var(--texto); margin: 0 0 var(--e4); text-wrap: balance;
 }
 .momento .destaque:last-child { margin-bottom: 0; }
@@ -177,8 +208,9 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 
 /* ── Frase da oficina ──────────────────────────────────────────────────── */
 .frase-grande {
-  font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(30px, 3.6vw, 54px);
-  line-height: 1.16; color: var(--texto); max-width: 27ch; margin: 0 0 var(--e6);
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.06; text-transform: uppercase; letter-spacing: 0.02em;
+  color: var(--texto); max-width: 27ch; margin: 0 0 var(--e6);
 }
 .frase-grande .tom { color: var(--texto-3); }
 .frase-apoio { max-width: 58ch; }
@@ -200,7 +232,7 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 }
 .ambiente-aba {
   position: relative; appearance: none; background: transparent; border: 0;
-  color: var(--texto-2); font: 500 16px/1.2 var(--fonte-texto);
+  color: var(--texto-2); font: 600 16px/1.2 var(--fonte-texto);
   min-height: 46px; padding: var(--e3) var(--e1); cursor: pointer;
   border-bottom: 2px solid transparent; margin-bottom: -1px;
   transition: color var(--rapido) var(--ease), border-color var(--rapido) var(--ease);
@@ -248,8 +280,8 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   background: var(--superficie); border-left-color: var(--acento);
 }
 .peca-nome {
-  font-family: var(--fonte-titulo); font-size: clamp(19px, 1.4vw, 22px);
-  line-height: 1.25; color: var(--texto);
+  font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(21px, 1.55vw, 25px);
+  line-height: 1.18; text-transform: uppercase; letter-spacing: 0.02em; color: var(--texto);
 }
 .peca-resumo { font: 400 15px/1.5 var(--fonte-texto); color: var(--texto-2); }
 .catalogo-dica { margin-top: var(--e5); font-size: 14px; color: var(--texto-3); }
@@ -266,8 +298,8 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 }
 .passos li { counter-increment: passo; border-top: 1px solid var(--linha-forte); padding-top: var(--e5); }
 .passos li::before {
-  content: counter(passo); display: block; font-family: var(--fonte-titulo);
-  font-size: 40px; line-height: 1; color: var(--acento); margin-bottom: var(--e5);
+  content: counter(passo); display: block; font-family: var(--fonte-titulo); font-weight: 700;
+  font-size: 42px; line-height: 1; color: var(--acento); margin-bottom: var(--e5);
   font-variant-numeric: lining-nums;
 }
 .passos p { margin: 0; font-size: 16px; }
@@ -320,7 +352,8 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 
 /* ── Rodapé ────────────────────────────────────────────────────────────── */
 .rodape { border-top: 1px solid var(--linha); padding-block: var(--e9) var(--e7); }
-.rodape-marca { font-family: var(--fonte-titulo); font-size: clamp(48px, 9vw, 144px); line-height: 0.95; margin: 0 0 var(--e8); color: var(--texto); }
+.rodape-marca { display: inline-block; margin: 0 0 var(--e8); text-decoration: none; }
+.rodape-marca img { width: clamp(200px, 34vw, 440px); height: auto; }
 .rodape-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--e6); color: var(--texto-2); font-size: 15px; }
 .rodape-grade p { margin: 0 0 var(--e1); }
 .rodape-grade a { color: var(--texto-2); }
@@ -344,14 +377,14 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   .catalogo-grade, .perguntas-grade, .visita-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
 }
 @media (max-width: 760px) {
-  .marca-local { display: none; }
   .menu {
     display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start;
     gap: var(--e4); padding: var(--e5) var(--gutter); background: var(--fundo); border-bottom: 1px solid var(--linha);
   }
   .menu.aberto { display: flex; }
   .menu-botao { display: inline-flex; }
-  .topo { gap: var(--e3); }
+  .topo { gap: var(--e4); }
+  .marca-logo { height: 23px; }
   .botao--topo { display: none; }
   .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(40px, 8svh, 72px); }
   .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }
