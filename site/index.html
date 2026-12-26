@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Forjais · Móveis industriais em aço e madeira em Timbó</title>
+  <meta name="description" content="Móveis estilo industrial em aço e madeira fabricados sob medida na Rua Indaial, em Timbó - SC. Atendimento online, visita residencial na região e envio por transportadora.">
+  <meta property="og:title" content="Forjais · Móveis industriais sob medida">
+  <meta property="og:description" content="Fabricação própria em aço e madeira na Rua Indaial, em Timbó - SC. Peça seu orçamento.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#111211">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/poster.jpg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Forjais, início">
+    <span class="marca-texto">Forjais</span>
+    <span class="marca-local">Timbó · SC</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#catalogo">Peças</a>
+    <a href="#processo">Como funciona</a>
+    <a href="#visita">Orçamento</a>
+  </nav>
+  <a href="#visita" class="botao botao--topo">Pedir orçamento</a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+
+  <section id="inicio" class="cine" style="--altura: 520svh" aria-label="Abertura">
+    <div class="cine-palco">
+      <img class="cine-poster" src="assets/frames/poster.jpg" alt="" fetchpriority="high">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-sombra cine-sombra--topo"></div>
+      <div class="cine-sombra cine-sombra--esquerda"></div>
+      <div class="cine-sombra cine-sombra--direita"></div>
+      <div class="cine-sombra cine-sombra--base"></div>
+      <div class="cine-progresso" aria-hidden="true"></div>
+
+      <div class="momento momento--primeiro ativo" data-de="0" data-ate="0.28" data-lado="esquerda">
+        <h1>Aço e madeira feitos sob medida</h1>
+        <p class="apoio">Fabricação própria na Rua Indaial, em Timbó, com visita na região e envio por transportadora.</p>
+        <div class="acoes">
+          <a href="#visita" class="botao">Pedir orçamento</a>
+          <a href="#catalogo" class="botao botao--secundario">Ver peças</a>
+        </div>
+      </div>
+
+      <div class="momento momento--direita" data-de="0.30" data-ate="0.42" data-lado="direita">
+        <p class="destaque">Estrutura de aço para o uso diário</p>
+        <p class="apoio">Perfis soldados em preto fosco e madeira dimensionada para o seu espaço.</p>
+      </div>
+
+      <div class="momento" data-de="0.56" data-ate="0.78" data-lado="esquerda">
+        <p class="destaque">Cada móvel nasce do seu ambiente</p>
+        <p class="apoio">Atendimento online direto da fábrica, com visita residencial para tirar medidas na região.</p>
+      </div>
+
+      <div class="momento" data-de="0.80" data-ate="1" data-lado="esquerda">
+        <p class="destaque">Do desenho à entrega na sua casa</p>
+        <p class="apoio">Envie suas medidas ou agende uma visita técnica com a nossa equipe.</p>
+        <a href="#visita" class="botao">Pedir orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" data-secao="frase" aria-label="A oficina">
+    <div class="contem" data-revelar>
+      <p class="frase-grande">Aço preto soldado e madeira maciça, <span class="tom">direto da fábrica.</span></p>
+      <p class="frase-apoio">Cada mesa, estante ou bancada nasce nas medidas do seu cômodo, sem loja física nem intermediários.</p>
+      <p class="assinatura-linha"><span class="assinatura-ponto" aria-hidden="true"></span>Rua Indaial · Timbó, SC</p>
+    </div>
+  </section>
+
+  <section id="catalogo" class="secao" data-secao="catalogo">
+    <div class="contem">
+      <div class="catalogo-topo" data-revelar>
+        <h2>Peças por ambiente</h2>
+        <p>Escolha o cômodo e veja modelos fabricados sob medida em aço e madeira.</p>
+      </div>
+
+      <div class="ambientes" role="tablist" aria-label="Ambientes da casa" data-revelar>
+        <button type="button" class="ambiente-aba" role="tab" aria-selected="true" data-ambiente="jantar">Jantar e cozinha</button>
+        <button type="button" class="ambiente-aba" role="tab" aria-selected="false" data-ambiente="sala">Sala e estantes</button>
+        <button type="button" class="ambiente-aba" role="tab" aria-selected="false" data-ambiente="gourmet">Área gourmet</button>
+        <button type="button" class="ambiente-aba" role="tab" aria-selected="false" data-ambiente="escritorio">Escritório e quarto</button>
+      </div>
+
+      <div class="catalogo-grade" data-revelar>
+        <div class="palco-peca">
+          <figure class="palco-quadro">
+            <img id="catalogo-foto" src="assets/img/mesa-jantar-x.webp" alt="Mesa de jantar industrial com base de aço em X e tampo de madeira" loading="lazy">
+          </figure>
+          <div class="palco-rodape">
+            <div class="palco-info" data-amostra>
+              <p class="palco-nota" id="catalogo-ambiente">Jantar e cozinha</p>
+              <h3 id="catalogo-titulo">Mesa de jantar base em X</h3>
+              <p id="catalogo-desc">Estrutura central em aço preto com tampo de madeira na largura do espaço.</p>
+            </div>
+            <button type="button" class="botao" id="catalogo-orcar" data-peca="mesa-jantar-x">Orçar esta peça</button>
+          </div>
+        </div>
+
+        <div>
+          <ul class="pecas-lista" id="catalogo-lista" data-amostra>
+            <li>
+              <button type="button" class="peca-botao" aria-pressed="true" data-peca="mesa-jantar-x">
+                <span class="peca-nome">Mesa de jantar base em X</span>
+                <span class="peca-resumo">Base central em aço e tampo de madeira sob medida</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="peca-botao" aria-pressed="false" data-peca="mesa-jantar-bancos">
+                <span class="peca-nome">Mesa com dois bancos</span>
+                <span class="peca-resumo">Pés retangulares em aço com bancos que encaixam sob o tampo</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="peca-botao" aria-pressed="false" data-peca="ilha-cozinha">
+                <span class="peca-nome">Ilha de cozinha</span>
+                <span class="peca-resumo">Bancada central com prateleira inferior em madeira</span>
+              </button>
+            </li>
+          </ul>
+          <p class="catalogo-dica">Tem outro desenho? Envie foto ou medidas no formulário abaixo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo" class="secao" data-secao="passos">
+    <div class="contem">
+      <h2 data-revelar>Do primeiro contato à entrega</h2>
+      <ol class="passos" data-revelar>
+        <li>
+          <h3>Envie sua ideia</h3>
+          <p>Informe o móvel, o ambiente e as medidas aproximadas pelo site ou WhatsApp.</p>
+        </li>
+        <li>
+          <h3>Visita para medidas</h3>
+          <p>Na região de Timbó, vamos até sua casa conferir o espaço quando necessário.</p>
+        </li>
+        <li>
+          <h3>Fabricação própria</h3>
+          <p>Solda, pintura do aço e madeira acabada na fábrica da Rua Indaial.</p>
+        </li>
+        <li>
+          <h3>Entrega ou envio</h3>
+          <p>Entregamos na região e enviamos por transportadora para cidades distantes.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <figure class="foto-cheia" data-secao="foto">
+    <img src="assets/img/bancada-cozinha.webp" alt="Bancada de cozinha industrial da Forjais com estrutura de aço preto, madeira e portas em tela metálica" loading="lazy">
+  </figure>
+
+  <section class="secao" data-secao="perguntas">
+    <div class="contem perguntas-grade">
+      <h2 data-revelar>Dúvidas frequentes</h2>
+      <div data-revelar>
+        <details class="pergunta">
+          <summary>A Forjais tem loja física</summary>
+          <p>Não. Atendemos online direto da fábrica na Rua Indaial, em Timbó.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Vocês vão até a casa tirar medidas</summary>
+          <p>Sim. Agendamos visita residencial na região quando o projeto exige medição no local.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Para quais regiões vocês entregam</summary>
+          <p>Atendemos toda a região de Timbó e enviamos para cidades distantes por transportadora.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Posso definir medidas e acabamentos</summary>
+          <p>Sim. Dimensões, base metálica e tom da madeira são ajustados no orçamento.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita" class="secao" data-secao="visita">
+    <div class="contem visita-grade">
+      <div class="visita-dados" data-revelar>
+        <h2>Peça seu orçamento</h2>
+        <p>Envie a peça desejada, as medidas aproximadas e sua cidade. Respondemos direto pelo WhatsApp ou e-mail.</p>
+        <dl class="fatos">
+          <dt>Fábrica</dt><dd>Rua Indaial, Timbó · SC</dd>
+          <dt>Atendimento</dt><dd>Online, sem loja física</dd>
+          <dt>Visitas</dt><dd>Residenciais agendadas na região</dd>
+          <dt>Envio</dt><dd>Região e transportadora</dd>
+        </dl>
+        <div class="acoes">
+          <a class="botao" data-whats href="#visita">Chamar no WhatsApp</a>
+        </div>
+      </div>
+
+      <form class="form" novalidate data-revelar>
+        <h3>Dados do seu projeto</h3>
+        <div class="campo">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">WhatsApp</label>
+          <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="campo">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="f-cidade">Cidade</label>
+          <input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Timbó, Blumenau, Indaial…" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-peca">Peça de interesse</label>
+          <select id="f-peca" name="peca" required>
+            <optgroup label="Jantar e cozinha">
+              <option value="mesa-jantar-x" data-foto="assets/img/mesa-jantar-x.webp" data-detalhe="Aço e madeira sob medida">Mesa de jantar base em X</option>
+              <option value="mesa-jantar-bancos" data-foto="assets/img/mesa-jantar-bancos.webp" data-detalhe="Conjunto mesa e dois bancos">Mesa com dois bancos</option>
+              <option value="ilha-cozinha" data-foto="assets/img/ilha-cozinha.webp" data-detalhe="Bancada central com prateleira">Ilha de cozinha</option>
+            </optgroup>
+            <optgroup label="Sala e estantes">
+              <option value="estante-tv" data-foto="assets/img/estante-tv.webp" data-detalhe="Piso ao teto em aço e madeira">Estante de TV</option>
+              <option value="aparador-tela" data-foto="assets/img/aparador-tela.webp" data-detalhe="Portas em tela metálica">Aparador com tela metálica</option>
+              <option value="estante-dupla" data-foto="assets/img/estante-dupla.webp" data-detalhe="Estrutura com contraventamento">Estante dupla</option>
+            </optgroup>
+            <optgroup label="Área gourmet">
+              <option value="bistro-seis-lugares" data-foto="assets/img/bistro-seis-lugares.webp" data-detalhe="Mesa alta e banquetas">Mesa bistrô alta</option>
+              <option value="bistro-oval" data-foto="assets/img/bistro-oval.webp" data-detalhe="Tampo oval e base trapezoidal">Mesa alta oval</option>
+              <option value="bistro-redonda" data-foto="assets/img/bistro-redonda.webp" data-detalhe="Base cruzada em aço">Mesa bistrô redonda</option>
+            </optgroup>
+            <optgroup label="Escritório e quarto">
+              <option value="escrivaninha-home" data-foto="assets/img/escrivaninha-home.webp" data-detalhe="Escrivaninha e estante">Home office industrial</option>
+              <option value="estacao-corporativa" data-foto="assets/img/estacao-corporativa.webp" data-detalhe="Estação compartilhada">Estação corporativa</option>
+              <option value="cama-industrial" data-foto="assets/img/cama-industrial.webp" data-detalhe="Estrutura metálica e madeira">Cama casal industrial</option>
+            </optgroup>
+            <optgroup label="Sob consulta">
+              <option value="projeto-personalizado" data-detalhe="Descreva sua ideia abaixo">Outro móvel sob medida</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Medidas aproximadas e detalhes do ambiente</label>
+          <textarea id="f-msg" name="mensagem" rows="4" placeholder="Ex.: largura, profundidade, se precisa de visita para medir…"></textarea>
+        </div>
+        <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="botao campo--inteiro">Enviar pedido de orçamento</button>
+        <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <p class="rodape-marca">Forjais</p>
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-titulo">Fábrica</p>
+        <p>Rua Indaial, Timbó · SC</p>
+        <p>Sem loja física</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Atendimento</p>
+        <p>Online para região e envios</p>
+        <p>Visitas residenciais agendadas</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p><a data-whats href="#visita">(47) 98463-3713 · WhatsApp</a></p>
+        <p><a href="#visita">Pedir orçamento</a></p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Forjais</p>
+        <p>© <span data-ano>2026</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="whats" data-whats target="_blank" rel="noopener" aria-label="Conversar com a Forjais no WhatsApp" href="#visita">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="catalogo.js"></script>
+<script src="seletores.js"></script>
+</body>
+</html>

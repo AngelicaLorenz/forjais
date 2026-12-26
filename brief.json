@@ -1,0 +1,81 @@
+{
+  "nome": "Forjais",
+  "slug": "forjais",
+  "negocio": "Fabricação própria de móveis estilo industrial em aço e madeira sob medida",
+  "publico": "Clientes residenciais e comerciais de Timbó, Médio Vale do Itajaí e regiões atendidas por transportadora",
+  "acao": "pedir orçamento",
+  "identidade": {
+    "cores": {
+      "fundo": "#111211",
+      "texto": "#edeae4",
+      "acento": "#5c8f68"
+    },
+    "fontes": {
+      "titulo": "Castoro",
+      "texto": "Hanken Grotesk"
+    },
+    "clima": [
+      "aconchegante",
+      "forte",
+      "fluido"
+    ],
+    "tema": "escuro"
+  },
+  "logo": "",
+  "material_real": {
+    "fotos_proprias": "assets/img",
+    "cardapio": "",
+    "precos": {},
+    "horarios": "Atendimento online; visitas residenciais agendadas na região",
+    "endereco": "Rua Indaial, Timbó - SC (fábrica, sem loja física)",
+    "numeros_reais": []
+  },
+  "copy": {
+    "frase_abertura": "",
+    "diferenciais": [
+      "móveis estilo industrial com aço e madeira",
+      "fabricação própria na Rua Indaial em Timbó - SC",
+      "sem loja física, atendimento online direto com a fábrica",
+      "visitas residenciais na região para tirar medidas e verificar a demanda",
+      "atende toda a região e envia para regiões distantes por transportadora"
+    ],
+    "textos_prontos": "",
+    "depoimentos_reais": []
+  },
+  "referencias": [],
+  "whatsapp": {
+    "numero": "5547984633713",
+    "mensagem": "Olá! Gostaria de pedir um orçamento de móvel industrial."
+  },
+  "email_contato": "angelicadlorenz@gmail.com",
+  "secoes": [
+    "frase: fabricação própria em aço e madeira",
+    "catalogo: explorador de peças por ambiente (interativo)",
+    "passos: do contato à entrega",
+    "foto-cheia: bancada industrial com tela metálica",
+    "perguntas: dúvidas práticas",
+    "visita: formulário de orçamento e fábrica em Timbó"
+  ],
+  "direcao": {
+    "negocio": "A Forjais fabrica móveis industriais em aço e madeira sob medida na Rua Indaial, em Timbó (SC), com atendimento online, visita residencial para medidas na região e envio por transportadora.",
+    "acao": "Pedir orçamento.",
+    "carater": "Aconchegante, forte, fluido.",
+    "mundo": "Aço preto soldado, madeira aquecida pela luz, cimento queimado e verde de folhagem.",
+    "momento": "O filme de abertura atravessando a cozinha e a sala em aço e madeira, seguido pelo explorador interativo de ambientes e peças que preenche o orçamento.",
+    "assinatura": "Marcação de fabricação própria na Rua Indaial, Timbó - SC, combinada ao verde folha como acento único sobre grafite e preto."
+  },
+  "conceito": "Sala de jantar e estante em aço e madeira → avanço pela mesa até a ilha com banquetas → fusão da ilha em balcão fechado de 3 portas → aproximação do balcão diante da janela com árvores.",
+  "midia": {
+    "video": "pronto",
+    "video_arquivo": "fonte/abertura-bruta.mp4",
+    "fotos": [
+      "proprias"
+    ],
+    "fotos_pasta": "assets/img",
+    "ideia": "Walkthrough arquitetônico pela cozinha e sala com móveis industriais da Forjais."
+  },
+  "modelos": {
+    "video": "",
+    "imagem": ""
+  }
+}
