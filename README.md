@@ -1,6 +1,6 @@
 # Forjais · Móveis Industriais sob Medida
 
-Projeto completo e backup do site institucional da **Forjais** (fabricação própria de móveis estilo industrial em aço e madeira na Rua Indaial, Timbó · SC).
+Projeto completo do site institucional da **Forjais** (fabricação própria de móveis estilo industrial em aço e madeira).
 
 ## Estrutura
 
