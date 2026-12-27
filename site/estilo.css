@@ -167,6 +167,15 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
   transition: transform 280ms var(--ease);
 }
 .menu a.ativo::after { transform: scaleX(1); }
+.topo-sociais { display: inline-flex; align-items: center; gap: var(--e2); flex: none; }
+.topo-social {
+  display: inline-grid; place-items: center; flex: none;
+  width: 36px; height: 36px; border-radius: var(--raio);
+  color: var(--texto-2);
+  transition: color var(--rapido) var(--ease), transform var(--rapido) var(--ease);
+}
+.topo-social:hover { color: var(--acento-texto); transform: scale(1.18); }
+.topo-social svg { width: 20px; height: 20px; }
 .botao--topo { min-height: 40px; padding: var(--e2) var(--e4); font-size: 15px; }
 .menu-botao {
   display: none; font: 600 15px/1 var(--fonte-texto); color: var(--texto); cursor: pointer;
@@ -194,10 +203,11 @@ p { margin: 0 0 var(--e4); color: var(--texto-2); text-wrap: pretty; }
 .momento--direita { left: auto; right: var(--gutter); }
 .momento .apoio { font-size: clamp(17px, 1.3vw, 20px); color: var(--texto); max-width: 38ch; margin-bottom: var(--e6); }
 .momento .destaque {
-  font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(32px, 3.4vw, 52px); line-height: 1.05;
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(44px, 6.4vw, 92px); line-height: 1.02;
   text-transform: uppercase; letter-spacing: 0.02em;
-  color: var(--texto); margin: 0 0 var(--e4); text-wrap: balance;
+  color: var(--texto); margin: 0 0 var(--e5); text-wrap: balance;
 }
+.momento:last-child .destaque { font-size: clamp(38px, 4.8vw, 68px); }
 .momento .destaque:last-child { margin-bottom: 0; }
 .momento .apoio:last-child { margin-bottom: 0; }
 
@@ -246,24 +256,28 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 }
 .secao h2 { max-width: 19ch; }
 .js [data-revelar] {
-  opacity: 0; transform: translateY(32px);
-  transition: opacity 780ms cubic-bezier(.16, 1, .3, 1), transform 780ms cubic-bezier(.16, 1, .3, 1);
+  opacity: 0; transform: translateY(48px);
   will-change: opacity, transform;
 }
-.js [data-revelar="esquerda"] { transform: translateX(-36px); }
-.js [data-revelar="direita"] { transform: translateX(36px); }
-.js [data-revelar="zoom"] { transform: translateY(22px) scale(0.96); }
-.js [data-revelar].visto { opacity: 1; transform: none; }
+.js [data-revelar="esquerda"] { transform: translateX(-56px); }
+.js [data-revelar="direita"] { transform: translateX(56px); }
+.js [data-revelar="zoom"] { transform: translateY(36px) scale(0.93); }
+.js [data-revelar].visto {
+  opacity: 1; transform: none;
+  transition: opacity 1150ms cubic-bezier(.16, 1, .3, 1), transform 1150ms cubic-bezier(.16, 1, .3, 1);
+}
 
 .js [data-revelar="cascata"] { opacity: 1; transform: none; will-change: auto; }
 .js [data-revelar="cascata"] > * {
-  opacity: 0; transform: translateY(28px);
-  transition:
-    opacity 720ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 95ms),
-    transform 720ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 95ms);
+  opacity: 0; transform: translateY(44px);
   will-change: opacity, transform;
 }
-.js [data-revelar="cascata"].visto > * { opacity: 1; transform: none; }
+.js [data-revelar="cascata"].visto > * {
+  opacity: 1; transform: none;
+  transition:
+    opacity 1050ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 180ms),
+    transform 1050ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 180ms);
+}
 
 .js [data-paralaxe] img {
   will-change: transform;
@@ -369,9 +383,11 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .passos li::after {
   content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px;
   background: var(--acento); transform: scaleX(0); transform-origin: left;
-  transition: transform 700ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 110ms + 160ms);
 }
-.passos.visto li::after { transform: scaleX(1); }
+.passos.visto li::after {
+  transform: scaleX(1);
+  transition: transform 1100ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 180ms + 240ms);
+}
 .passos li::before {
   content: counter(passo); display: block; font-family: var(--fonte-titulo); font-weight: 700;
   font-size: 42px; line-height: 1; color: var(--acento); margin-bottom: var(--e5);
@@ -504,6 +520,38 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .form-status.ok { color: var(--acento-texto); }
 .form-status.falha { color: var(--erro); }
 
+/* ── Vitrine Instagram ─────────────────────────────────────────────────── */
+.insta-secao { padding-block: clamp(64px, 9vh, 108px); border-top: 1px solid var(--linha); }
+.insta-topo {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: var(--e5); margin-bottom: var(--e6);
+}
+.insta-topo h2 { margin-bottom: 0; }
+.insta-seguir svg { width: 18px; height: 18px; flex: none; }
+.insta-grade {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--e3);
+}
+.insta-foto {
+  position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden;
+  border-radius: var(--raio-foto); background: var(--superficie);
+  border: 1px solid var(--linha);
+  transition: border-color var(--rapido) var(--ease);
+}
+.insta-foto img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+.insta-overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgb(10 11 12 / 0.52); color: var(--texto); opacity: 0;
+  transition: opacity var(--rapido) var(--ease);
+}
+.insta-overlay svg { width: 28px; height: 28px; }
+.insta-foto:hover, .insta-foto:focus-visible { border-color: var(--acento); }
+.insta-foto:hover img, .insta-foto:focus-visible img { transform: scale(1.06); }
+.insta-foto:hover .insta-overlay, .insta-foto:focus-visible .insta-overlay { opacity: 1; }
+
 /* ── Rodapé ────────────────────────────────────────────────────────────── */
 .rodape {
   background: rgb(10 11 12 / 0.72);
@@ -522,6 +570,8 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .rodape-grade p { margin: 0 0 var(--e1); }
 .rodape-grade a { color: var(--texto-2); text-decoration: none; transition: color var(--rapido) var(--ease); }
 .rodape-grade a:hover { color: var(--texto); }
+.rodape-social { display: inline-flex; align-items: center; gap: 7px; }
+.rodape-social svg { width: 16px; height: 16px; flex: none; color: var(--acento-texto); }
 .rodape-titulo { color: var(--acento-texto); }
 
 /* ── WhatsApp flutuante ────────────────────────────────────────────────── */
@@ -541,6 +591,7 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 @media (max-width: 960px) {
   .catalogo-grade, .localizacao-grade, .visita-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e7); }
   .mapa-quadro, .mapa-quadro iframe { min-height: 340px; }
+  .insta-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .menu {
@@ -562,6 +613,9 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   .ambientes { gap: var(--e1) var(--e4); }
   .palco-quadro { aspect-ratio: 4 / 3; }
   .form { grid-template-columns: minmax(0, 1fr); padding: var(--e5); }
+}
+@media (max-width: 520px) {
+  .insta-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

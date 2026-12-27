@@ -176,8 +176,9 @@
   if (reduzir || !("IntersectionObserver" in window)) alvos.forEach((el) => el.classList.add("visto"));
   else {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      if (e.isIntersecting) e.target.classList.add("visto");
+      else if (e.boundingClientRect.top > 0) e.target.classList.remove("visto");
+    }), { threshold: 0.14, rootMargin: "0px 0px -10% 0px" });
     alvos.forEach((el) => io.observe(el));
   }
 
