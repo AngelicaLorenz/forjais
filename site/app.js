@@ -31,9 +31,14 @@
     carregar(0);
     function preCarregar() {
       const fila = [], vistos = new Set([0]);
+      if (celular) {
+        for (let i = 1; i < Math.min(20, total); i += 2) { vistos.add(i); fila.push(i); }
+      }
       for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!vistos.has(i)) { vistos.add(i); fila.push(i); }
       let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
+      const porLote = celular ? 3 : 6;
+      const intervalo = celular ? 60 : 40;
+      const lote = () => { for (let n = 0; n < porLote && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, intervalo); };
       lote();
     }
 
@@ -46,10 +51,14 @@
       return -1;
     };
 
+    let ultimaLargura = innerWidth;
     const ajustar = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, celular ? 1.5 : 2);
+      const nw = Math.round(canvas.clientWidth * dpr);
+      const nh = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width === nw && canvas.height === nh) return;
+      canvas.width = nw;
+      canvas.height = nh;
       desenhado = -1;
       desenhar(Math.round(atual), true);
     };
@@ -117,16 +126,21 @@
     }
 
     let raf = 0;
+    const suavidade = celular ? 0.34 : 0.18;
     const quadro = () => {
       alvo = progresso() * (total - 1);
-      atual += (alvo - atual) * 0.18; // suaviza: sensação de filme, não de slide
+      atual += (alvo - atual) * suavidade; // suaviza: sensação de filme, não de slide
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
       atualizarMomentos();
       raf = requestAnimationFrame(quadro);
     };
 
-    addEventListener("resize", ajustar);
+    addEventListener("resize", () => {
+      if (celular && innerWidth === ultimaLargura) return;
+      ultimaLargura = innerWidth;
+      ajustar();
+    });
     function iniciar() {
       cancelAnimationFrame(raf);
       document.documentElement.classList.toggle("estatico", mqReduzir.matches);

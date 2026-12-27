@@ -613,6 +613,7 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   .topo { gap: var(--e4); }
   .marca-logo { height: 23px; }
   .botao--topo { display: none; }
+  .cine { height: 300svh; }
   .momento, .momento--direita { left: var(--gutter); right: var(--gutter); width: auto; bottom: clamp(40px, 8svh, 72px); }
   .cine-sombra--esquerda, .cine-sombra--direita { opacity: 0 !important; /* decorativo */ }
   .cine-sombra--base { background: linear-gradient(to top, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.56) 30%, transparent 62%); }
