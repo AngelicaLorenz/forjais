@@ -230,8 +230,9 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 /* ── Seções (base) ─────────────────────────────────────────────────────── */
 .secao { padding-block: var(--secao-y); position: relative; }
 .secao + .secao { border-top: 1px solid var(--linha); }
-.secao[data-secao="passos"],
-.secao[data-secao="localizacao"] {
+.secao[data-secao="galeria"],
+.secao[data-secao="catalogo"],
+.secao[data-secao="visita"] {
   background: rgb(10 11 12 / 0.72);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
@@ -239,8 +240,9 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
   border-bottom: 1px solid rgb(242 239 234 / 0.09);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .secao[data-secao="passos"],
-  .secao[data-secao="localizacao"] { background: rgb(10 11 12 / 0.92); }
+  .secao[data-secao="galeria"],
+  .secao[data-secao="catalogo"],
+  .secao[data-secao="visita"] { background: rgb(10 11 12 / 0.92); }
 }
 .secao h2 { max-width: 19ch; }
 .js [data-revelar] {
