@@ -87,8 +87,8 @@
         <button type="button" class="ambiente-aba" role="tab" aria-selected="false" data-ambiente="escritorio">Escritório e quarto</button>
       </div>
 
-      <div class="catalogo-grade" data-revelar>
-        <div class="palco-peca">
+      <div class="catalogo-grade">
+        <div class="palco-peca" data-revelar="zoom">
           <figure class="palco-quadro">
             <img id="catalogo-foto" src="assets/img/mesa-jantar-x.webp" alt="Mesa de jantar industrial com base de aço em X e tampo de madeira" loading="lazy">
           </figure>
@@ -102,7 +102,7 @@
           </div>
         </div>
 
-        <div>
+        <div data-revelar="direita">
           <ul class="pecas-lista" id="catalogo-lista" data-amostra>
             <li>
               <button type="button" class="peca-botao" aria-pressed="true" data-peca="mesa-jantar-x">
@@ -132,7 +132,7 @@
   <section id="processo" class="secao" data-secao="passos">
     <div class="contem">
       <h2 data-revelar>Do primeiro contato à entrega</h2>
-      <ol class="passos" data-revelar>
+      <ol class="passos" data-revelar="cascata">
         <li>
           <h3>Envie sua ideia</h3>
           <p>Informe o móvel, o ambiente e as medidas aproximadas pelo site ou WhatsApp.</p>
@@ -153,13 +153,13 @@
     </div>
   </section>
 
-  <figure class="foto-cheia" data-secao="foto">
+  <figure class="foto-cheia" data-secao="foto" data-paralaxe="56">
     <img src="assets/img/bancada-cozinha.webp" alt="Bancada de cozinha industrial da Forjais com estrutura de aço preto, madeira e portas em tela metálica" loading="lazy">
   </figure>
 
   <section id="localizacao" class="secao" data-secao="localizacao">
     <div class="contem localizacao-grade">
-      <div class="localizacao-info" data-revelar>
+      <div class="localizacao-info" data-revelar="esquerda">
         <h2>Onde estamos</h2>
         <p>Fabricação própria em Timbó - SC. Confira nossa localização no Google Maps e as avaliações de quem já projetou com a Forjais.</p>
 
@@ -193,7 +193,7 @@
         </div>
       </div>
 
-      <div class="mapa-quadro" data-revelar>
+      <div class="mapa-quadro" data-revelar="direita">
         <iframe
           title="Mapa de localização da Forjais Móveis e Estruturas em Timbó - SC"
           src="https://maps.google.com/maps?q=Forjais%20M%C3%B3veis%20e%20Estruturas%2C%20Timb%C3%B3%20-%20SC&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -207,10 +207,10 @@
 
   <section id="visita" class="secao" data-secao="visita">
     <div class="contem visita-grade">
-      <div class="visita-dados" data-revelar>
+      <div class="visita-dados" data-revelar="esquerda">
         <h2>Peça seu orçamento</h2>
         <p>Envie a peça desejada, as medidas aproximadas e sua cidade. Respondemos direto pelo WhatsApp ou e-mail.</p>
-        <figure class="visita-foto">
+        <figure class="visita-foto" data-paralaxe="28">
           <img src="assets/img/orcamento-oficina.jpg" alt="Bancada da oficina Forjais com amostras de aço preto, tons de madeira, trena e desenho técnico de mesa industrial" loading="lazy">
         </figure>
         <dl class="fatos">
@@ -221,7 +221,7 @@
         </div>
       </div>
 
-      <form class="form" novalidate data-revelar>
+      <form class="form" novalidate data-revelar="direita">
         <h3>Dados do seu projeto</h3>
         <div class="campo">
           <label for="f-nome">Nome</label>
@@ -282,10 +282,10 @@
 
 <footer class="rodape">
   <div class="contem">
-    <a href="#inicio" class="rodape-marca" aria-label="Forjais, voltar ao início">
+    <a href="#inicio" class="rodape-marca" aria-label="Forjais, voltar ao início" data-revelar>
       <img src="assets/marca/forjais-negativo.svg" alt="Forjais" width="428" height="80" loading="lazy">
     </a>
-    <div class="rodape-grade">
+    <div class="rodape-grade" data-revelar="cascata">
       <div>
         <p class="rodape-titulo">Fábrica</p>
         <p>Rua Indaial, 100 - Quintino, Timbó - SC</p>

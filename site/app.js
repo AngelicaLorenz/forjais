@@ -167,15 +167,62 @@
     addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
   }
 
-  /* ── Entrada discreta das seções (uma vez) ────────────────────────────── */
+  /* ── Entrada animada das seções, cascata, paralaxe e progresso no scroll ─ */
+  document.querySelectorAll('[data-revelar="cascata"]').forEach((grupo) => {
+    [...grupo.children].forEach((filho, idx) => filho.style.setProperty("--i", idx));
+  });
+
   const alvos = document.querySelectorAll("[data-revelar]");
   if (reduzir || !("IntersectionObserver" in window)) alvos.forEach((el) => el.classList.add("visto"));
   else {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -12% 0px" });
+    }), { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     alvos.forEach((el) => io.observe(el));
   }
+
+  const paralaxes = [...document.querySelectorAll("[data-paralaxe]")];
+  const linksMenu = [...document.querySelectorAll('.menu a[href^="#"]')];
+  const secoesMenu = linksMenu
+    .map((a) => ({ a, el: document.querySelector(a.getAttribute("href")) }))
+    .filter((item) => item.el);
+
+  let pendenteScroll = false;
+  const atualizarScroll = () => {
+    pendenteScroll = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    if (topo) topo.style.setProperty("--leitura-pagina", Math.min(1, Math.max(0, scrollY / maxScroll)));
+
+    if (!reduzir && paralaxes.length) {
+      const meio = innerHeight / 2;
+      for (const box of paralaxes) {
+        const r = box.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > innerHeight + 120) continue;
+        const desloc = ((r.top + r.height / 2) - meio) / (innerHeight + r.height);
+        const forca = Number(box.dataset.paralaxe || 40);
+        box.style.setProperty("--py", `${(-desloc * forca).toFixed(2)}px`);
+      }
+    }
+
+    if (secoesMenu.length) {
+      const ref = scrollY + innerHeight * 0.35;
+      let ativa = null;
+      for (const item of secoesMenu) {
+        const topoSecao = item.el.offsetTop;
+        if (ref >= topoSecao && ref < topoSecao + item.el.offsetHeight) ativa = item.a;
+      }
+      linksMenu.forEach((a) => a.classList.toggle("ativo", a === ativa));
+    }
+  };
+  const agendarScroll = () => {
+    if (pendenteScroll) return;
+    pendenteScroll = true;
+    requestAnimationFrame(atualizarScroll);
+  };
+  addEventListener("scroll", agendarScroll, { passive: true });
+  addEventListener("resize", agendarScroll, { passive: true });
+  atualizarScroll();
+
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ── Links de WhatsApp (botão flutuante e qualquer [data-whats]) ──────── */
