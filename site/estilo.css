@@ -368,13 +368,24 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .form-status.falha { color: var(--erro); }
 
 /* ── Rodapé ────────────────────────────────────────────────────────────── */
-.rodape { border-top: 1px solid var(--linha); padding-block: var(--e9) var(--e7); }
+.rodape {
+  background: rgb(10 11 12 / 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-top: 1px solid rgb(242 239 234 / 0.09);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25);
+  padding-block: var(--e9) var(--e7);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rodape { background: rgb(10 11 12 / 0.92); }
+}
 .rodape-marca { display: inline-block; margin: 0 0 var(--e8); text-decoration: none; }
 .rodape-marca img { width: clamp(200px, 34vw, 440px); height: auto; }
 .rodape-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--e6); color: var(--texto-2); font-size: 15px; }
 .rodape-grade p { margin: 0 0 var(--e1); }
-.rodape-grade a { color: var(--texto-2); }
-.rodape-titulo { color: var(--texto-3); }
+.rodape-grade a { color: var(--texto-2); text-decoration: none; transition: color var(--rapido) var(--ease); }
+.rodape-grade a:hover { color: var(--texto); }
+.rodape-titulo { color: var(--acento-texto); }
 
 /* ── WhatsApp flutuante ────────────────────────────────────────────────── */
 .whats {
