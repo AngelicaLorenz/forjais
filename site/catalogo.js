@@ -149,10 +149,10 @@
       };
       preload.src = peca.foto;
     }
-    ambEl.textContent = AMBIENTES[ambAtual].rotulo;
-    titEl.textContent = peca.nome;
-    descEl.textContent = peca.desc;
-    orcarBtn.dataset.peca = peca.id;
+    if (ambEl) ambEl.textContent = AMBIENTES[ambAtual].rotulo;
+    if (titEl) titEl.textContent = peca.nome;
+    if (descEl) descEl.textContent = peca.desc;
+    if (orcarBtn) orcarBtn.dataset.peca = peca.id;
 
     listaEl.querySelectorAll(".peca-botao").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.peca === peca.id));
