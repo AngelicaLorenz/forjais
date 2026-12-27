@@ -572,7 +572,13 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .rodape-grade a:hover { color: var(--texto); }
 .rodape-social { display: inline-flex; align-items: center; gap: 7px; }
 .rodape-social svg { width: 16px; height: 16px; flex: none; color: var(--acento-texto); }
+.rodape-dev-logo { width: 112px; height: auto; margin-top: var(--e2); opacity: 0.88; }
 .rodape-titulo { color: var(--acento-texto); }
+.rodape-base {
+  margin: var(--e7) 0 0; padding-top: var(--e5);
+  border-top: 1px solid var(--linha);
+  text-align: center; font-size: 14px; color: var(--texto-3);
+}
 
 /* ── WhatsApp flutuante ────────────────────────────────────────────────── */
 .whats {
